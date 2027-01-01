@@ -1,33 +1,42 @@
 # DarkPattern Shield
 
-Ekstensi browser ringan berbasis Manifest V3 untuk mendeteksi dan menyorot praktik *dark pattern* secara otomatis pada halaman web, khususnya kotak centang (*pre-checked opt-in*) dan biaya langganan tersembunyi saat proses *checkout* atau pendaftaran akun.
+A lightweight **Manifest V3** browser extension that automatically detects and highlights *dark patterns* on web pages—specifically pre-checked opt-in checkboxes and hidden subscription fees during checkout or account signup.
 
-## Masalah yang Diselesaikan
-Banyak situs web dan layanan digital menggunakan trik antarmuka (*dark patterns*) seperti mencentang opsi asuransi tambahan atau perpanjangan langganan otomatis tanpa disadari pengguna. **DarkPattern Shield** memindai elemen halaman secara lokal di sisi klien (*client-side*) untuk memberi peringatan visual instan sebelum pengguna melakukan transaksi.
+## Problem Solved
+Many websites and digital services use deceptive interface tricks (*dark patterns*), such as pre-checking extra insurance or automatic subscription renewals without the user noticing. **DarkPattern Shield** scans page elements locally on the client side to give instant visual warnings before you complete a transaction.
 
-## Fitur Utama
+## Key Features
 
-![Demo DarkPattern Shield](demo.png) 
+![DarkPattern Shield Demo](demo.png)
 
-- **Auto-Detection Pre-Checked Opt-In:** Memindai `input[type="checkbox"]` yang sudah tercentang otomatis dan mencocokkannya dengan kata kunci jebakan langganan, asuransi, atau biaya tersembunyi.
-- **Dynamic DOM Monitoring:** Menggunakan `MutationObserver` untuk tetap mendeteksi elemen jebakan pada situs modern berbasis *Single Page Application* (SPA) yang memuat konten secara dinamis.
-- **Zero-Server & Privacy-First:** Seluruh pemindaian berjalan 100% di browser pengguna tanpa mengirim data halaman ke server eksternal mana pun.
+- **Auto-Detection for Pre-Checked Opt-Ins:** Scans pre-checked `input[type="checkbox"]` elements and matches them against subscription trap, insurance, and hidden fee keywords.
+- **Dynamic DOM Monitoring:** Uses `MutationObserver` to continuously detect deceptive elements on modern *Single Page Application* (SPA) sites that load content dynamically.
+- **Zero-Server & Privacy-First:** All scanning runs 100% locally in your browser without sending any page data to external servers.
 
-## Teknologi yang Digunakan
+## Project Structure
+- `manifest.json` — Extension configuration and permissions (Manifest V3)
+- `content.js` — Core scanning logic and DOM monitoring (`MutationObserver`)
+- `styles.css` — Visual highlight styling for flagged elements
+- `popup.html` — Extension popup interface
+
+## Tech Stack
 - JavaScript (ES6+ / DOM Manipulation / MutationObserver)
 - Chrome Extension Manifest V3
 - HTML5 & CSS3
 
-## Cara Instalasi Lokal (Developer Mode)
-1. Clone atau unduh repository ini ke komputer lokal.
-2. Buka browser berbasis Chromium (Google Chrome atau Microsoft Edge) dan akses `chrome://extensions/` atau `edge://extensions/`.
-3. Aktifkan **Developer mode** di pojok kanan atas.
-4. Klik **Load unpacked** dan pilih folder `anti-dark-pattern-ext`.
+## Local Installation (Developer Mode)
+1. Clone or download this repository to your local machine:
+   ```bash
+   git clone [https://github.com/naufal-luthfandaffa/darkpattern-shield.git](https://github.com/naufal-luthfandaffa/darkpattern-shield.git)
+   ```
+2. Open a Chromium-based browser (Google Chrome or Microsoft Edge) and go to `chrome://extensions/` or `edge://extensions/`.
+3. Enable **Developer mode** in the top-right corner.
+4. Click **Load unpacked** and select the `darkpattern-shield` folder.
 
-## Rencana Pengembangan (Roadmap)
-- [ ] Penambahan tombol *Auto-Uncheck* satu klik untuk membatalkan semua jebakan yang terdeteksi.
-- [ ] Penghitung jumlah jebakan yang diblokir pada jendela `popup.html`.
-- [ ] Deteksi tombol pembatalan langganan (*unsubscribe*) yang disembunyikan dengan kontras warna rendah.
+## Roadmap
+- [ ] One-click *Auto-Uncheck* button to clear all detected traps at once.
+- [ ] Counter displaying the number of blocked/flagged traps inside `popup.html`.
+- [ ] Detection for low-contrast or hidden *unsubscribe* buttons.
 
-## Dukungan & Kontribusi
-Jika alat ini membantu melindungi transaksi harian Anda, silakan beri bintang (Star) pada repository ini atau dukung pengembangan fitur lanjutan melalui tautan Saweria berikut: [Dukung via Saweria](https://saweria.co/naufalique07).
+## Support & Contributing
+If this tool helps protect your daily online transactions, consider giving the repository a **Star** or supporting further development via [Saweria](https://saweria.co/naufalique07).
